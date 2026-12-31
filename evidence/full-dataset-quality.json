@@ -1,0 +1,20 @@
+{
+  "raw_orders": 99441,
+  "raw_items": 112650,
+  "raw_products": 32951,
+  "raw_translations": 71,
+  "unmatched_orders": 0,
+  "unmatched_products": 0,
+  "missing_purchase_dates": 0,
+  "delivered_source_items": 110197,
+  "fact_items": 110197,
+  "fact_orders": 96478,
+  "fact_duplicate_keys": 0,
+  "unknown_category_items": 1537,
+  "unknown_category_sales_cents": 17072663,
+  "unknown_delivery_orders": 8,
+  "fact_price_cents": 1322149811,
+  "fact_freight_cents": 219827564,
+  "source_delivered_price_cents": 1322149811,
+  "source_delivered_freight_cents": 219827564
+}

@@ -1,0 +1,50 @@
+Olist portfolio validation — local execution
+Python 3.12.16
+--- Synthetic fixture unit tests ---
+test_category_fallback (test_pipeline.PipelineTests.test_category_fallback) ... ok
+test_currency_reconciliation (test_pipeline.PipelineTests.test_currency_reconciliation) ... ok
+test_delivered_only_and_grain (test_pipeline.PipelineTests.test_delivered_only_and_grain) ... ok
+test_delivery_deduplicated_at_order_grain (test_pipeline.PipelineTests.test_delivery_deduplicated_at_order_grain) ... ok
+test_duplicate_key_blocked (test_pipeline.PipelineTests.test_duplicate_key_blocked) ... ok
+test_eight_exports_and_compare (test_pipeline.PipelineTests.test_eight_exports_and_compare) ... ok
+test_exact_currency (test_pipeline.PipelineTests.test_exact_currency) ... ok
+test_late_delivery (test_pipeline.PipelineTests.test_late_delivery) ... ok
+test_orphan_detected (test_pipeline.PipelineTests.test_orphan_detected) ... ok
+test_same_day_delivery_is_on_time (test_pipeline.PipelineTests.test_same_day_delivery_is_on_time) ... ok
+test_unknown_delivery_not_dropped_from_sales (test_pipeline.PipelineTests.test_unknown_delivery_not_dropped_from_sales) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.020s
+
+OK
+--- Full original data archive and historical CSV comparison ---
+{
+  "raw_orders": 99441,
+  "raw_items": 112650,
+  "raw_products": 32951,
+  "raw_translations": 71,
+  "unmatched_orders": 0,
+  "unmatched_products": 0,
+  "missing_purchase_dates": 0,
+  "delivered_source_items": 110197,
+  "fact_items": 110197,
+  "fact_orders": 96478,
+  "fact_duplicate_keys": 0,
+  "unknown_category_items": 1537,
+  "unknown_category_sales_cents": 17072663,
+  "unknown_delivery_orders": 8,
+  "fact_price_cents": 1322149811,
+  "fact_freight_cents": 219827564,
+  "source_delivered_price_cents": 1322149811,
+  "source_delivered_freight_cents": 219827564
+}
+MATCH: annual_sales.csv
+MATCH: business_kpis.csv
+MATCH: category_sales.csv
+MATCH: delivery_performance.csv
+MATCH: delivery_time_by_status.csv
+MATCH: delivery_time_summary.csv
+MATCH: monthly_sales.csv
+MATCH: top_products.csv
+Python syntax compilation: PASS
+Sqoop shell syntax: PASS

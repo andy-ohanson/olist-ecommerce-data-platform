@@ -1,0 +1,3 @@
+delivery_status_corrected,total_orders,average_delivery_days,minimum_days,maximum_days
+late,6534,33.91,4,210
+on_time,89936,10.94,0,70
