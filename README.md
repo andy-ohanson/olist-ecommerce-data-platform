@@ -40,7 +40,7 @@ flowchart LR
   J --> K
 ```
 
-Solid left-to-right path: historical coursework architecture. Dotted path: portfolio extension executed independently against the original archive. The Hadoop reference scripts are reconstructed, syntax reviewed and supplied for a configured legacy environment; they were not rerun in the portfolio environment.
+Solid left-to-right path: historical coursework architecture. Dotted path: portfolio extension executed independently against the original archive. The reconstructed Hadoop pipeline and standalone PySpark wrapper received syntax checks only. Neither was executed during portfolio validation.
 
 ## Business questions and insights
 
@@ -93,15 +93,24 @@ python -m pip install -r requirements-visuals.txt
 python -m src.dashboard --results build/results --out build/dashboard.png
 ```
 
-The [legacy Hadoop/Spark runbook](docs/hadoop-runbook.md) describes the original distributed architecture and how to adapt it to a configured environment. The [BI model and measures](docs/bi-model.md) demonstrate how to extend the data mart to Power BI (not a completed Power BI project).
+The [legacy Hadoop/Spark runbook](docs/hadoop-runbook.md) describes the original distributed architecture and how to adapt it to a configured environment. The [BI model and measures](docs/bi-model.md) propose a Power BI extension. The DAX measures remain untested and no Power BI report was built.
 
-## Local verification
+## Verification
 
-On 30 December 2026, the SQLite pipeline reproduced **8/8 exports** from the original Olist archive. A separate pandas calculation matched the same 53 data rows across all eight tables. Both comparisons used exact numeric values, ignoring row order and decimal formatting.
+On 30 December 2026, the local SQLite pipeline reproduced **8/8 exports** from the original Olist archive. A separate pandas calculation matched the same 53 data rows across all eight tables. Both comparisons used exact numeric values, ignoring row order and decimal formatting.
 
 - **Quality checks.** All 110,197 delivered item rows reconciled to the source. There were zero duplicate item keys, unmatched orders, unmatched products or missing purchase dates. The pipeline retained 1,537 unclassified items worth R$ 170,726.63 and eight orders with unknown delivery dates. [Quality report](evidence/full-dataset-quality.json)
-- **Tests.** All 11 synthetic-fixture tests passed on Windows with Python 3.12.14. Python compilation and the Sqoop shell syntax check passed. The [workflow](.github/workflows/quality.yml) defines Windows and Ubuntu jobs. GitHub Actions has yet to run.
+- **Local checks.** All 11 tests passed on Windows with Python 3.12.14. Python compilation and the Sqoop shell syntax check also passed.
 - **Dashboard.** I regenerated the chart from the reproduced CSVs and checked the totals, peak month and category ranking. The time series starts in January 2017. The totals include the sparse 2016 months.
+
+### GitHub Actions
+
+The [workflow](.github/workflows/quality.yml) ran the synthetic-fixture tests and compiled the Python files in `src`, `spark` and `hadoop` at commit `16d89c1`. The full-data comparison ran locally using the private archive.
+
+| Job | Python | Unit tests | Compilation |
+| --- | --- | --- | --- |
+| [Windows](https://github.com/andy-ohanson/olist-ecommerce-data-platform/actions/runs/52867657978/job/163664868337) | 3.12.10 | 11/11 passed | Passed |
+| [Ubuntu](https://github.com/andy-ohanson/olist-ecommerce-data-platform/actions/runs/52867657978/job/163664867885) | 3.12.16 | 11/11 passed | Passed |
 
 ## Historical Execution Evidence
 
@@ -124,6 +133,8 @@ The unchanged captures show the [monthly query and visible rows](evidence/q1-mon
 
 ## Scope, attribution and limitations
 
-This project is based on a four-member academic collaboration. I showcase my assigned sales analyses, the supporting pipeline evidence and my separately prepared reproducibility extension. I do not claim the other team members' payment, distance, review or seller analyses as my own. The original environment was a legacy educational Hadoop sandbox, not production scale. The independent SQLite pipeline validates analytical equivalence; it does not benchmark distributed scalability. The dashboard is a reproducible static BI artifact, not a deployed Power BI service. Dataset and academic redistribution rights must be reviewed before public release; raw data, private academic reports and infrastructure identifiers are excluded.
+This project is based on a four-member academic collaboration. I showcase my assigned sales analyses, the supporting pipeline evidence and my separately prepared reproducibility extension. I do not claim the other team members' payment, distance, review or seller analyses as my own. The original environment was a legacy educational Hadoop sandbox, not production scale. The independent SQLite pipeline validates analytical equivalence; it does not benchmark distributed scalability. The dashboard is a reproducible static BI artifact, not a deployed Power BI service. See the [publication checklist](docs/provenance.md#publication-checklist) for permissions and evidence checks.
 
-Data source and reuse terms are documented in the [dataset guide](data/README.md).
+### Data attribution and reuse
+
+Olist and its collaborators published the [Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This educational portfolio shares the adapted data and visualizations under the same license for noncommercial use. The analysis joins four tables, filters delivered orders, translates categories, aggregates merchandise and freight, and compares delivery dates by calendar day. The [dataset guide](data/README.md) explains how to obtain the original files. The [provenance record](docs/provenance.md#dataset-license-and-modifications) identifies the covered artifacts and changes.
